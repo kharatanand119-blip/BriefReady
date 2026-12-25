@@ -61,3 +61,22 @@ A working full-stack starter app that turns one pasted client request into an ed
 The model is instructed not to invent requirements. The generated brief contains only confirmed scope; unresolved items are marked `To be confirmed`. AI recommendations are displayed separately and must not be treated as client-approved scope.
 
 This is a hackathon-ready starter, not a production deployment. Before public launch, add rate limiting, request logging that excludes client text, abuse protection, authentication if needed, and an explicit privacy/retention policy. Free-tier API quotas and data-use terms can change; check Google's current terms before sending confidential client material.
+
+## Contribution Guidelines
+
+BriefReady follows a branch-based development workflow.
+
+- `main`: Stable application code.
+- `develop`: Integration branch.
+- `feature/*`: New functionality.
+- `fix/*`: Bug fixes.
+- `docs/*`: Documentation improvements.
+
+### Pull Request Process
+
+1. Create a branch from `develop`.
+2. Make a focused change.
+3. Test the change locally.
+4. Commit using a descriptive message.
+5. Open a pull request targeting `develop`.
+6. Review and merge after approval.
