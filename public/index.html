@@ -84,4 +84,5 @@ function downloadText(name,text){const blob=new Blob([text],{type:'text/plain;ch
 $('analyze').onclick=async()=>{const request=$('request').value.trim();if(!request){$('request').focus();return}if(request.length>12000)return;$('error').classList.add('hidden');$('resultsPanel').classList.remove('hidden');$('output').classList.add('hidden');$('empty').classList.add('hidden');$('loading').classList.remove('hidden');$('analyze').disabled=true;$('analyze').textContent='Analysing…';try{const response=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({request})});const data=await response.json();if(!response.ok)throw new Error(data.error||'Analysis failed.');render(data)}catch(e){$('loading').classList.add('hidden');$('resultsPanel').classList.remove('hidden');$('empty').classList.remove('hidden');$('error').textContent=e.message;$('error').classList.remove('hidden')}finally{$('analyze').disabled=false;$('analyze').innerHTML='Build my project brief <span aria-hidden="true">→</span>'}};
 checkHealth();
 </script>
+<script src="/bot.js" defer></script>
 </body></html>
